@@ -22,7 +22,7 @@ pub fn location(api: &str, identity: &str, root: &Path) -> Result<PathBuf, Strin
     };
     let hash = Sha256::digest(format!("{api}\0{identity}\0{}", root.display()).as_bytes());
     Ok(base
-        .join("LumeCode/sessions")
+        .join("AlogianCode/sessions")
         .join(format!("{hash:x}.json")))
 }
 pub fn load(path: &Path) -> Result<Value, String> {

@@ -39,7 +39,7 @@ mod credential_tests {
     }
 }
 pub fn api() -> Result<String, String> {
-    let value = std::env::var("LUME_CODE_API")
+    let value = std::env::var("ALOGIAN_CODE_API")
         .unwrap_or_else(|_| "https://api.lume.dpdns.org".into())
         .trim_end_matches('/')
         .to_owned();
@@ -69,7 +69,7 @@ impl Connection {
             .map_err(|_| "Sign in first: alogian login.".to_owned())?;
         Ok(Self {
             http: Client::builder()
-                .user_agent("LumeCode/0.1.0")
+                .user_agent("AlogianCode/0.2.9")
                 .connect_timeout(std::time::Duration::from_secs(10))
                 .redirect(reqwest::redirect::Policy::none())
                 .build()

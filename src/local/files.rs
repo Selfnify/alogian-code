@@ -321,7 +321,7 @@ mod tests {
     }
     #[test]
     fn chunks_are_small_resumable_and_unicode_safe() {
-        let root = std::env::temp_dir().join(format!("lume-code-files-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("alogian-code-files-{}", std::process::id()));
         fs::create_dir_all(&root).unwrap();
         let root = root.canonicalize().unwrap();
         let _ = fs::remove_file(root.join("file.txt"));

@@ -4,39 +4,15 @@ The full reference for commands, sessions, limits and publishing. For an overvie
 
 ## Install and sign in
 
-For an npm installation, run `npm install --global lume-code`, then
-type `alogian` from any project folder. The package supports Windows x64 and macOS (Apple Silicon and Intel). macOS support is new and still being tested.
+Install Alogian Code with the PowerShell command on Windows or the shell command on macOS from the [README](../README.md), then type `alogian` from any project folder. The installer supports Windows x64 and macOS (Apple Silicon and Intel).
 `alogian login`, `alogian logout`, and `alogian --project "C:\path\to\project"` forward to
 the native app. `alogian --help` and `alogian --version` also work without signing in.
 
-### Publish the npm package
-
-The publishable package is in `npm/`. Its explicit file list includes only the
-launcher, release executable, public README and package metadata. Rust sources,
-local sessions and credentials are not packaged. Consumers do not need Rust.
-Before packing or publishing, `prepack` runs the native tests, builds a locked
-release, and copies the executable into the package. Run `node scripts/build.cjs`
-on each supported OS: it writes `npm/native/<platform>-<arch>/`. Copy the macOS
-folders into `npm/native/` on the machine you publish from, then publish with Rust installed. Both Cargo and npm versions must match for each release.
-
-```powershell
-cd path\to\Lume-code\npm
-npm test
-npm login
-npm publish --access public --dry-run
-npm publish --access public
-```
-
-The package is published on npm as `lume-code` by the `selfnify` account.
-
-To install this local build before publishing, run `npm install --global .` from
-the `npm/` folder after `npm pack`, then run `alogian` in your project folder.
-
-Build with `cargo build --release`, then run `target\release\lume-code.exe login` on Windows or `target/release/lume-code login` on macOS, or launch normally when signed out. Select **Sign in with browser** (Enter or click). The backend creates an exactly 100-character public token and the app opens Alogian's existing login page. Use your normal password or email-code sign-in there, compare the confirmation code, then select **Connect Alogian Code**. The desktop app finishes automatically. The login screen lives in `src/login/`.
+Build with `cargo build --release`, then run `target\release\alogian.exe login` on Windows or `target/release/alogian login` on macOS, or launch normally when signed out. Select **Sign in with browser** (Enter or click). The backend creates an exactly 100-character public token and the app opens Alogian's existing login page. Use your normal password or email-code sign-in there, compare the confirmation code, then select **Connect Alogian Code**. The app finishes automatically. The login screen lives in `src/login/`.
 
 If the browser does not open, the terminal shows the full public token and URL. Select **Copy URL** or press C, then open that URL yourself. The link lasts ten minutes. Esc or Ctrl-C cancels sign-in; expired or denied requests can be retried with a new link. The URL token is not an account credential: a separate private verifier remains in the desktop process, and only an approved session is saved in Windows Credential Manager or the macOS Keychain. Passwords and email codes are entered only in the existing website.
 
-Run the executable from your project folder, or pass `--project "C:\path\to\project"`. Relative file operations stay inside that folder. The terminal header shows the selected folder. Sessions are stored in Windows Credential Manager or the macOS Keychain; the client contains no model-provider credentials. `lume-code logout` revokes the session and removes its local credential.
+Run the executable from your project folder, or pass `--project "C:\path\to\project"`. Relative file operations stay inside that folder. The terminal header shows the selected folder. Sessions are stored in Windows Credential Manager or the macOS Keychain; the client contains no model-provider credentials. `alogian logout` revokes the session and removes its local credential.
 
 ## Controls
 
@@ -77,18 +53,18 @@ The ordinary Alogian website remains available for account settings, support and
 
 ## Continuity and limits
 
-Conversations and Tasker activity are saved atomically under `%LOCALAPPDATA%\LumeCode\sessions` on Windows or `~/Library/Application Support/LumeCode/sessions` on macOS, separately for each account, backend and project. Credentials are never saved in these JSON files. Account data-epoch changes discard stale local continuity on the next connection. `/clear` and `/new` archive the current conversation before starting fresh; `/resume` restores an archived session. Local history storage is capped at 32 MiB per project conversation.
+Conversations and Tasker activity are saved atomically under `%LOCALAPPDATA%\AlogianCode\sessions` on Windows or `~/Library/Application Support/AlogianCode/sessions` on macOS, separately for each account, backend and project. Credentials are never saved in these JSON files. Account data-epoch changes discard stale local continuity on the next connection. `/clear` and `/new` archive the current conversation before starting fresh; `/resume` restores an archived session. Local history storage is capped at 32 MiB per project conversation.
 
 An atomic progress journal records the current request, partial reply and tool events at roughly half-second intervals and on tool execution/results. Restarting restores that partial reply without duplication, identifies unconfirmed actions, and offers Continue. A stream ending without its completion marker remains interrupted. Progress saved just before a process closes can lag by up to one journal interval; an unconfirmed action must be inspected rather than assumed to have failed. A per-project OS lock prevents two windows from overwriting the same saved session and releases automatically when a process exits. Account verification still needs the API when opening a session. Side history uses a separate local journal and is included in session snapshots, without being sent to the main model.
 
 Local writes are at most 4,096 UTF-8 bytes per action, with resumable byte offsets and atomic replacement. Individual files and uploads are capped at 8 MiB; search/read results are bounded. Links, junctions, traversal, absolute file paths and reserved Windows device names are rejected by file tools. Commands run for at most 60 seconds with 64 KiB retained per output stream. On Windows a Job Object terminates descendants when stopped, and on macOS the command's whole process group is killed. Commands are intended for finite work; use Coworker for long-running programs.
 
-The initial account allowance is 30 accepted messages per five-hour window and 150 per seven-day window, shared with normal Alogian. These are Alogian defaults, not a claim about another product's exact allowance. Tool rounds do not count as additional messages and output tokens are not capped by this feature. The server exposes both reset times. Administrators can configure `LUME_USAGE_FIVE_HOUR_MESSAGES` and `LUME_USAGE_WEEKLY_MESSAGES`.
+The initial account allowance is 30 accepted messages per five-hour window and 150 per seven-day window, shared with normal Alogian. These are Alogian defaults, not a claim about another product's exact allowance. Tool rounds do not count as additional messages and output tokens are not capped by this feature. The server exposes both reset times. Administrators can configure `ALOGIAN_USAGE_FIVE_HOUR_MESSAGES` and `ALOGIAN_USAGE_WEEKLY_MESSAGES`.
 
 ## Backend and development
 
 Alogian Code connects only to the public Alogian API. No backend source, database or inference service is included or required in this project. Server changes remain in the existing backend repository.
 
-The default API is `https://api.lume.dpdns.org`. `LUME_CODE_API` can select another HTTPS backend, or localhost HTTP for development. Credentials and continuity are scoped to the configured backend. No `.env` file from an untrusted project is loaded automatically.
+The default API is `https://api.lume.dpdns.org`. `ALOGIAN_CODE_API` can select another HTTPS backend, or localhost HTTP for development. Credentials and continuity are scoped to the configured backend. No `.env` file from an untrusted project is loaded automatically.
 
 Run `cargo test` for local file, native command cleanup, terminal layout, continuity, streaming, Plan and approval tests. Backend `tests/code-real.py` checks real PostgreSQL ownership, desktop dispatch, shared limits, resets, concurrent admission and epoch invalidation in a disposable schema.

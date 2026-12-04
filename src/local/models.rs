@@ -84,7 +84,7 @@ fn selected_path() -> Option<std::path::PathBuf> {
             }
         }
     };
-    Some(base.join("LumeCode").join("local_model.txt"))
+    Some(base.join("AlogianCode").join("local_model.txt"))
 }
 
 pub fn selected() -> Option<String> {

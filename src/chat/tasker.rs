@@ -126,7 +126,7 @@ fn readable_output(raw: &str) -> String {
 }
 
 pub fn apply(tasks: &mut Vec<Task>, turn: usize, v: &Value) {
-    if let Some(path) = std::env::var_os("LUME_DEBUG_EVENTS") {
+    if let Some(path) = std::env::var_os("ALOGIAN_DEBUG_EVENTS") {
         use std::io::Write;
         if let Ok(mut file) = std::fs::OpenOptions::new()
             .create(true)

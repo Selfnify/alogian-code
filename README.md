@@ -59,7 +59,7 @@ Sign in through your browser with your normal Alogian account. Your session is s
 
 ## Configuration
 
-Alogian Code connects to the public Alogian API at `https://api.lume.dpdns.org`. Set `LUME_CODE_API` to use another HTTPS backend, or a localhost HTTP address for development. No `.env` file from an untrusted project is loaded.
+Alogian Code connects to the public Alogian API at `https://api.lume.dpdns.org`. Set `ALOGIAN_CODE_API` to use another HTTPS backend, or a localhost HTTP address for development. No `.env` file from an untrusted project is loaded.
 
 ## Build from source
 
@@ -68,15 +68,14 @@ cargo build --release
 cargo test
 ```
 
-Run `target/release/lume-code login` on macOS, or `target\release\lume-code.exe login` on Windows. To build a self-contained npm package for the current host, run `npm pack` from `npm/`; `prepack` builds Alogian Code and ASTRA automatically. Building requires Node.js 20+, Rust, and Cargo.
+Run `target/release/alogian login` on macOS, or `target\release\alogian.exe login` on Windows. Building from source requires Rust and Cargo.
 
-GitHub Actions tests and builds Windows x64, macOS Apple Silicon, and macOS Intel after relevant changes are pushed to `main` (and for pull requests). To publish, bump the version in the root `Cargo.toml`, the root `Cargo.lock` package entry, and `npm/package.json` in the same commit, then push it to `main`. Publishing runs only after every platform build passes. The workflow publishes to npm with trusted publishing and provenance, verifies the package, creates a matching GitHub release, and attaches the platform binaries and npm tarball. Ordinary commits do not publish a package. Configure npm trusted publishing for `Selfnify/Lume-code` and `.github/workflows/native-release.yml` before the first automated release.
+GitHub Actions tests and builds Windows x64, macOS Apple Silicon, and macOS Intel after relevant changes are pushed to `main` and for pull requests. Successful builds on `main` publish the platform binaries to a GitHub release named for the version in `Cargo.toml`. The PowerShell and shell installers download the matching release assets directly; no npm or Node.js publishing step is used.
 
 ## Documentation
 
-- [Usage reference](docs/USAGE.md) covers every command, session behavior, limits and npm publishing.
-- [npm package readme](npm/README.md) is what npm users see.
+- [Usage reference](docs/USAGE.md) covers every command, session behavior and limits.
 
 ## License
 
-Apache License 2.0, see [LICENSE](LICENSE). The npm package bundles [ast-grep](https://github.com/ast-grep/ast-grep), which remains under its own license.
+Apache License 2.0, see [LICENSE](LICENSE). Alogian Code bundles [ast-grep](https://github.com/ast-grep/ast-grep), which remains under its own license.

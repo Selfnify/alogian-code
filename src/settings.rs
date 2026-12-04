@@ -41,7 +41,7 @@ fn path() -> Option<PathBuf> {
             }
         }
     };
-    Some(base.join("LumeCode").join("settings.txt"))
+    Some(base.join("AlogianCode").join("settings.txt"))
 }
 
 pub fn load() {

@@ -13,7 +13,7 @@ use ratatui::{buffer::Buffer, style::Color};
 /// support smear RGB background escapes across adjacent cells. Quantize only
 /// for that terminal; modern terminals keep the original RGB palette.
 pub fn needs_ansi256_fallback() -> bool {
-    if let Ok(depth) = std::env::var("LUME_COLOR_DEPTH") {
+    if let Ok(depth) = std::env::var("ALOGIAN_COLOR_DEPTH") {
         return depth == "256";
     }
     if std::env::var("COLORTERM")

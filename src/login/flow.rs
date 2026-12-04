@@ -122,12 +122,12 @@ pub(super) async fn authenticate(
     store: impl Fn(&str, &str) -> Result<(), String>,
 ) -> Result<Option<String>, String> {
     let http = reqwest::Client::builder()
-        .user_agent("LumeCode/0.1.0")
+        .user_agent("AlogianCode/0.2.9")
         .connect_timeout(Duration::from_secs(5))
         .redirect(reqwest::redirect::Policy::none())
         .build()
         .map_err(|e| e.to_string())?;
-    let start_body = json!({"client":"lume-code"});
+    let start_body = json!({"client":"alogian-code"});
     let started = tokio::select! {_=stopped(&stop)=>return Ok(None),r=post(&http,api,"/code/login/start",&start_body)=>r?};
     if !started.status.is_success() {
         return Err(request_error(&started.value));

@@ -763,7 +763,7 @@ fn run(terminal: &mut DefaultTerminal) -> io::Result<()> {
                                         if message == "/logout" {
                                             let result = tokio::runtime::Runtime::new()?.block_on(
                                                 connection::command(&[
-                                                    "lume-code".into(),
+                                                    "alogian".into(),
                                                     "logout".into(),
                                                 ]),
                                             );

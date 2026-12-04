@@ -40,7 +40,7 @@ fn serve(
             )
             .unwrap();
         let pre =
-            json!({"lume":{"state":"tool_preparing","activity_id":"tool_0_0","name":task["name"]}});
+            json!({"alogian":{"state":"tool_preparing","activity_id":"tool_0_0","name":task["name"]}});
         let _ = write!(socket, "data: {pre}\n\n");
         let _ = socket.flush();
         for _ in 0..300 {
@@ -49,7 +49,7 @@ fn serve(
             }
             std::thread::sleep(Duration::from_millis(20));
         }
-        let event = json!({"lume":{"state":"tool_done","activity_id":"tool_0_0","name":task["name"],"ok":true,"output":"saved"}});
+        let event = json!({"alogian":{"state":"tool_done","activity_id":"tool_0_0","name":task["name"],"ok":true,"output":"saved"}});
         let _ = write!(
             socket,
             "data: {event}\n\ndata: {}\n\n",

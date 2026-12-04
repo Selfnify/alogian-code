@@ -49,7 +49,7 @@ fn spawn(root: &Path, script: &str, stdin: &str) -> Result<Spawned, String> {
             .as_millis()
             % 1_000_000
     );
-    let dir = std::env::temp_dir().join("lume-code-jobs");
+    let dir = std::env::temp_dir().join("alogian-code-jobs");
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let log = dir.join(format!("{id}.log"));
     let out = std::fs::File::create(&log).map_err(|e| e.to_string())?;
@@ -213,9 +213,9 @@ mod tests {
             .unwrap();
         let root = std::env::temp_dir();
         let value = runtime
-            .block_on(run_foreground(&root, "echo lume", ""))
+            .block_on(run_foreground(&root, "echo alogian", ""))
             .unwrap();
         assert_eq!(value["exit_code"], 0);
-        assert!(value["stdout"].as_str().unwrap().contains("lume"));
+        assert!(value["stdout"].as_str().unwrap().contains("alogian"));
     }
 }

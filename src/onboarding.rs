@@ -41,7 +41,7 @@ fn profile_path() -> Option<PathBuf> {
             }
         }
     };
-    Some(base.join("LumeCode").join("profile.txt"))
+    Some(base.join("AlogianCode").join("profile.txt"))
 }
 
 fn load() -> State {

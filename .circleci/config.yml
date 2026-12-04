@@ -31,10 +31,11 @@ jobs:
             & $rustup run stable-x86_64-pc-windows-msvc cargo build --release --locked
             & $rustup run stable-x86_64-pc-windows-msvc cargo build --release --locked --manifest-path third-party/ast-grep/Cargo.toml -p ast-grep
             New-Item -ItemType Directory -Force release | Out-Null
-            Copy-Item target/release/lume-code.exe,third-party/ast-grep/target/release/ast-grep.exe release/
+            Copy-Item target/release/alogian.exe release/alogian-win32-x64.exe
+            Copy-Item third-party/ast-grep/target/release/ast-grep.exe release/ast-grep-win32-x64.exe
       - store_artifacts:
           path: release
-          destination: lume-code/windows-x64
+          destination: alogian-code/windows-x64
 
   build-macos:
     macos:
@@ -61,14 +62,14 @@ jobs:
             for target in aarch64-apple-darwin x86_64-apple-darwin; do
               cargo build --release --locked --target "$target"
               cargo build --release --locked --manifest-path third-party/ast-grep/Cargo.toml -p ast-grep --target "$target"
-              arch=${target%%-*}
-              cp "target/$target/release/lume-code" "release/lume-code-$arch"
-              cp "third-party/ast-grep/target/$target/release/ast-grep" "release/ast-grep-$arch"
-              chmod +x "release/lume-code-$arch" "release/ast-grep-$arch"
+              if [[ "$target" == "aarch64-apple-darwin" ]]; then suffix=darwin-arm64; else suffix=darwin-x64; fi
+              cp "target/$target/release/alogian" "release/alogian-$suffix"
+              cp "third-party/ast-grep/target/$target/release/ast-grep" "release/ast-grep-$suffix"
+              chmod +x "release/alogian-$suffix" "release/ast-grep-$suffix"
             done
       - store_artifacts:
           path: release
-          destination: lume-code/macos
+          destination: alogian-code/macos
 
 workflows:
   build-on-main:

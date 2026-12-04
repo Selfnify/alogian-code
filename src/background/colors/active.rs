@@ -128,7 +128,7 @@ fn data_dir() -> Option<std::path::PathBuf> {
             }
         }
     };
-    Some(base.join("LumeCode"))
+    Some(base.join("AlogianCode"))
 }
 
 fn settings_path() -> Option<std::path::PathBuf> {
