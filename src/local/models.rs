@@ -73,18 +73,7 @@ pub fn status() -> Status {
 }
 
 fn selected_path() -> Option<std::path::PathBuf> {
-    let base = match std::env::var_os("LOCALAPPDATA") {
-        Some(dir) => std::path::PathBuf::from(dir),
-        None => {
-            let home = std::path::PathBuf::from(std::env::var_os("HOME")?);
-            if cfg!(target_os = "macos") {
-                home.join("Library/Application Support")
-            } else {
-                home
-            }
-        }
-    };
-    Some(base.join("AlogianCode").join("local_model.txt"))
+    Some(crate::app_data::root()?.join("local_model.txt"))
 }
 
 pub fn selected() -> Option<String> {

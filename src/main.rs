@@ -1,5 +1,6 @@
 use chat::tasker::{apply as apply_activity, Task};
 mod onboarding;
+mod app_data;
 mod settings;
 mod clipboard;
 mod actions;

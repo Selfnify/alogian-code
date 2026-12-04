@@ -30,18 +30,7 @@ struct State {
 }
 
 fn profile_path() -> Option<PathBuf> {
-    let base = match std::env::var_os("LOCALAPPDATA") {
-        Some(dir) => PathBuf::from(dir),
-        None => {
-            let home = PathBuf::from(std::env::var_os("HOME")?);
-            if cfg!(target_os = "macos") {
-                home.join("Library/Application Support")
-            } else {
-                home
-            }
-        }
-    };
-    Some(base.join("AlogianCode").join("profile.txt"))
+    Some(crate::app_data::root()?.join("profile.txt"))
 }
 
 fn load() -> State {

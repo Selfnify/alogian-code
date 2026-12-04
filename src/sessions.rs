@@ -6,23 +6,10 @@ use std::{
     path::{Path, PathBuf},
 };
 pub fn location(api: &str, identity: &str, root: &Path) -> Result<PathBuf, String> {
-    let base = match std::env::var_os("LOCALAPPDATA") {
-        Some(dir) => PathBuf::from(dir),
-        None => {
-            let home = PathBuf::from(
-                std::env::var_os("HOME")
-                    .ok_or("Could not find your private application-data folder.")?,
-            );
-            if cfg!(target_os = "macos") {
-                home.join("Library/Application Support")
-            } else {
-                home
-            }
-        }
-    };
     let hash = Sha256::digest(format!("{api}\0{identity}\0{}", root.display()).as_bytes());
-    Ok(base
-        .join("AlogianCode/sessions")
+    Ok(crate::app_data::root()
+        .ok_or("Could not find your private application-data folder.")?
+        .join("sessions")
         .join(format!("{hash:x}.json")))
 }
 pub fn load(path: &Path) -> Result<Value, String> {

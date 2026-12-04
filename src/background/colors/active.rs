@@ -117,18 +117,7 @@ pub fn select(name: &str) -> bool {
 }
 
 fn data_dir() -> Option<std::path::PathBuf> {
-    let base = match std::env::var_os("LOCALAPPDATA") {
-        Some(dir) => std::path::PathBuf::from(dir),
-        None => {
-            let home = std::path::PathBuf::from(std::env::var_os("HOME")?);
-            if cfg!(target_os = "macos") {
-                home.join("Library/Application Support")
-            } else {
-                home
-            }
-        }
-    };
-    Some(base.join("AlogianCode"))
+    crate::app_data::root()
 }
 
 fn settings_path() -> Option<std::path::PathBuf> {

@@ -30,18 +30,7 @@ pub fn toggle(index: usize) {
 }
 
 fn path() -> Option<PathBuf> {
-    let base = match std::env::var_os("LOCALAPPDATA") {
-        Some(dir) => PathBuf::from(dir),
-        None => {
-            let home = PathBuf::from(std::env::var_os("HOME")?);
-            if cfg!(target_os = "macos") {
-                home.join("Library/Application Support")
-            } else {
-                home
-            }
-        }
-    };
-    Some(base.join("AlogianCode").join("settings.txt"))
+    Some(crate::app_data::root()?.join("settings.txt"))
 }
 
 pub fn load() {
