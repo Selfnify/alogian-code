@@ -1,4 +1,2 @@
 /target
-/npm/native/
-/npm/*.tgz
 Cargo.lock
